@@ -1,0 +1,21 @@
+{
+  "actorSpecification": 1,
+  "name": "canada-recalls-safety-alerts",
+  "title": "Canada Recalls & Safety Alerts Lookup",
+  "description": "Search official Government of Canada recalls and safety alerts from Health Canada, CFIA, and Transport Canada. Look up a recall by ID, list recent alerts, batch-check products, and get dataset stats.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 512,
+  "meta": {
+    "templateId": "ts_empty",
+    "generatedBy": "Cursor with Grok 4.7"
+  }
+}

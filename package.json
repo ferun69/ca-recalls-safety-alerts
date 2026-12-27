@@ -1,0 +1,47 @@
+{
+  "name": "canada-recalls-safety-alerts",
+  "version": "1.0.0",
+  "description": "Canada Recalls & Safety Alerts Lookup - Apify Actor + MCP server built on the official Government of Canada recalls open data",
+  "main": "dist/src/main.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:data": "node scripts/build_data.mjs",
+    "refresh-data": "bash scripts/refresh-data.sh",
+    "start": "node dist/src/main.js",
+    "start:mcp": "node dist/src/mcp-server.js",
+    "start:mcp:http": "node dist/src/mcp-server.js --http",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "keywords": [
+    "canada",
+    "recalls",
+    "safety-alerts",
+    "health-canada",
+    "cfia",
+    "transport-canada",
+    "mcp",
+    "apify"
+  ],
+  "author": "ferun69",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "apify": "^4.0.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "canada-recalls-mcp": "dist/src/mcp-server.js",
+    "canada-recalls": "dist/src/cli.js"
+  }
+}
