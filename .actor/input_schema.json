@@ -1,0 +1,99 @@
+{
+  "title": "Canada Recalls & Safety Alerts Lookup input",
+  "description": "Choose a mode and fill in the fields for that mode. Use batch to run several operations in one run.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "description": "search = keyword/brand/product search; get = look up one recall ID; recent = recalls updated in the last N days; check = batch-check 1-50 products; stats = dataset counts.",
+      "type": "string",
+      "enum": ["search", "get", "recent", "check", "stats"],
+      "default": "search",
+      "editor": "select"
+    },
+    "query": {
+      "title": "Search query",
+      "description": "Search: keyword, brand, product name, or recall number (NID).",
+      "type": "string",
+      "editor": "textfield",
+      "prefill": "Listeria"
+    },
+    "id": {
+      "title": "Recall ID",
+      "description": "Get: official recall NID, e.g. 83051.",
+      "type": "string",
+      "editor": "textfield",
+      "prefill": "83051"
+    },
+    "agency": {
+      "title": "Agency / department",
+      "description": "Optional filter: CFIA, Transport Canada, TC, Medical devices, Consumer product safety, Drugs, Health Canada, Cannabis.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "category": {
+      "title": "Category",
+      "description": "Optional category filter, e.g. Food, Dairy, Car, Toys and games.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "recallClass": {
+      "title": "Recall class",
+      "description": "Optional class/type filter, e.g. Class 1, Class 2, Type I, Type II.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "dateFrom": {
+      "title": "Date from",
+      "description": "Search: inclusive start date YYYY-MM-DD (Last updated).",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "dateTo": {
+      "title": "Date to",
+      "description": "Search: inclusive end date YYYY-MM-DD (Last updated).",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "days": {
+      "title": "Days",
+      "description": "Recent: look back this many days (default 30, max 365).",
+      "type": "integer",
+      "default": 30,
+      "editor": "number"
+    },
+    "includeArchived": {
+      "title": "Include archived recalls",
+      "description": "Include archived recalls (default true).",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "limit": {
+      "title": "Max results",
+      "description": "Search/recent: maximum results. Check: max matches per product.",
+      "type": "integer",
+      "default": 20,
+      "editor": "number"
+    },
+    "offset": {
+      "title": "Offset",
+      "description": "Pagination offset.",
+      "type": "integer",
+      "editor": "number"
+    },
+    "products": {
+      "title": "Products to check",
+      "description": "Check: 1-50 product names, brands, or model identifiers.",
+      "type": "array",
+      "editor": "json"
+    },
+    "batch": {
+      "title": "Batch operations",
+      "description": "Optional list of operations, each an object with the same fields as above.",
+      "type": "array",
+      "editor": "json"
+    }
+  }
+}

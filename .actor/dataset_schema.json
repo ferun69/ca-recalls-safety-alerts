@@ -1,0 +1,55 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "index": { "type": "integer", "description": "Operation number within the run (0-based)." },
+      "ok": { "type": "boolean" },
+      "mode": { "type": "string" },
+      "tool": { "type": "string" },
+      "id": { "type": ["string", "null"] },
+      "title": { "type": ["string", "null"] },
+      "agency": { "type": ["string", "null"] },
+      "category": { "type": ["string", "null"] },
+      "recall_class": { "type": ["string", "null"] },
+      "last_updated": { "type": ["string", "null"] },
+      "archived": { "type": ["boolean", "null"] },
+      "official_url": { "type": ["string", "null"] },
+      "total": { "type": ["integer", "null"] },
+      "item_count": { "type": ["integer", "null"] },
+      "matched_count": { "type": ["integer", "null"] },
+      "unmatched_count": { "type": ["integer", "null"] },
+      "active": { "type": ["integer", "null"] },
+      "recent_30_days": { "type": ["integer", "null"] },
+      "dataset_last_updated": { "type": ["string", "null"] },
+      "result": { "type": "object", "description": "Full structured result." },
+      "error": { "type": "object" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["index", "ok", "mode", "id", "title", "agency", "category", "recall_class", "last_updated", "archived", "official_url", "total", "matched_count"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "index": { "label": "#", "format": "number" },
+          "ok": { "label": "OK", "format": "boolean" },
+          "mode": { "label": "Mode", "format": "text" },
+          "id": { "label": "Recall ID", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "agency": { "label": "Agency", "format": "text" },
+          "category": { "label": "Category", "format": "text" },
+          "recall_class": { "label": "Class", "format": "text" },
+          "last_updated": { "label": "Updated", "format": "text" },
+          "archived": { "label": "Archived", "format": "boolean" },
+          "official_url": { "label": "Official URL", "format": "link" },
+          "total": { "label": "Total", "format": "number" },
+          "matched_count": { "label": "Matched", "format": "number" }
+        }
+      }
+    }
+  }
+}

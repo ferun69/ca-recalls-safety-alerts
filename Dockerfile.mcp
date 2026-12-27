@@ -1,0 +1,12 @@
+FROM node:24-slim
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --include=dev --quiet
+COPY . ./
+RUN npm run build:data && npm run build \
+    && npm prune --omit=dev --quiet
+
+ENV NODE_ENV=production MCP_TRANSPORT=http
+EXPOSE 8080
+CMD ["node", "dist/src/mcp-server.js", "--http"]
